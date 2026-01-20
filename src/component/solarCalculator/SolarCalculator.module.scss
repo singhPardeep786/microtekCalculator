@@ -1,0 +1,775 @@
+// SolarCalculator styles - custom CSS (no Tailwind)
+
+// Breakpoints (aligned with common responsive patterns)
+$sm: 640px;
+$md: 768px;
+$lg: 1024px;
+
+// Colors
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
+$gray-600: #4b5563;
+$gray-700: #374151;
+$gray-800: #1f2937;
+$gray-900: #111827;
+$blue-600: #2563eb;
+$blue-700: #1d4ed8;
+$blue-800: #1e40af;
+$white: #ffffff;
+
+.container {
+  min-height: 100vh;
+  background-color: $gray-50;
+  padding: 1rem;
+
+  @media (min-width: $sm) {
+    padding: 1.5rem;
+  }
+
+  @media (min-width: $md) {
+    padding: 2rem;
+  }
+}
+
+.card {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: $white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  padding: 1rem;
+
+  @media (min-width: $sm) {
+    padding: 1.5rem;
+  }
+
+  @media (min-width: $md) {
+    padding: 2rem;
+  }
+}
+
+.billSectionWrap {
+  margin-top: 1.5rem;
+
+  & + .planBtn {
+    margin-top: 1rem;
+  }
+}
+
+.billSectionTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $gray-900;
+  margin-bottom: 1.25rem;
+
+  @media (min-width: $sm) {
+    font-size: 1.5rem;
+  }
+}
+
+.billInput {
+  width: 100%;
+  max-width: 12rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid $gray-300;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  color: $gray-900;
+  background-color: $white;
+
+  &::placeholder {
+    color: $gray-400;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $blue-600;
+    box-shadow: 0 0 0 2px rgb(37 99 235 / 0.2);
+  }
+}
+
+.billSelect {
+  width: 100%;
+  max-width: 12rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid $gray-300;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  color: $gray-900;
+  background-color: $white;
+  cursor: pointer;
+
+  &:focus {
+    outline: none;
+    border-color: $blue-600;
+  }
+}
+
+.billReadOnlyValue {
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: $gray-900;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+
+  @media (min-width: $sm) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: $gray-700;
+
+  @media (min-width: $sm) {
+    font-size: 1.5rem;
+  }
+}
+
+.totalSection {
+  text-align: right;
+}
+
+.totalLabel {
+  color: $gray-600;
+  font-size: 0.75rem;
+
+  @media (min-width: $sm) {
+    font-size: 0.875rem;
+  }
+}
+
+.totalValue {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: $gray-900;
+
+  @media (min-width: $sm) {
+    font-size: 1.875rem;
+  }
+}
+
+// Table
+.tableWrapper {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  display: none;
+
+  @media (min-width: $md) {
+    display: table;
+  }
+}
+
+.tableHead {
+  background-color: $gray-50;
+
+  th {
+    border: 1px solid $gray-300;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    color: $gray-600;
+    font-weight: 500;
+
+    @media (min-width: $sm) {
+      padding: 1rem 1.5rem;
+    }
+
+    &:nth-child(2),
+    &:nth-child(3),
+    &:nth-child(4) {
+      text-align: center;
+    }
+  }
+}
+
+.tableRow {
+  &:hover {
+    background-color: $gray-50;
+  }
+
+  td {
+    border: 1px solid $gray-300;
+    padding: 0.5rem 0.75rem;
+    color: $gray-700;
+
+    @media (min-width: $sm) {
+      padding: 1rem 1.5rem;
+    }
+
+    &:nth-child(2),
+    &:nth-child(3),
+    &:nth-child(4) {
+      text-align: center;
+    }
+  }
+}
+
+.quantityCell {
+  text-align: center;
+}
+
+.quantityControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  @media (min-width: $sm) {
+    gap: 1rem;
+  }
+}
+
+.quantityBtn {
+  color: $gray-600;
+  background-color: $gray-200;
+  border-radius: 0.125rem;
+  cursor: pointer;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  border: none;
+
+  &:hover {
+    color: $gray-800;
+  }
+}
+
+.quantityValue {
+  color: $gray-700;
+  width: 2rem;
+  text-align: center;
+}
+
+.totalPowerCell {
+  font-weight: 500;
+}
+
+// Mobile card list
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  @media (min-width: $md) {
+    display: none;
+  }
+}
+
+.deviceCard {
+  border-radius: 0.25rem;
+  border: 1px solid $gray-200;
+  background-color: $white;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+}
+
+.deviceCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.deviceCardName {
+  font-weight: 500;
+  color: $gray-700;
+}
+
+.deviceCardPower {
+  margin-left: 0.5rem;
+  font-weight: 600;
+  color: $gray-700;
+}
+
+.deviceCardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: $gray-500;
+}
+
+.deviceCardMetaValue {
+  color: $gray-700;
+  font-weight: 500;
+}
+
+.deviceCardQuantity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.deviceCardQuantityBtn {
+  color: $gray-600;
+  background-color: $gray-200;
+  border-radius: 0.125rem;
+  cursor: pointer;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  border: none;
+
+  &:hover {
+    color: $gray-800;
+  }
+}
+
+.deviceCardQuantityValue {
+  color: $gray-700;
+  width: 2rem;
+  text-align: center;
+}
+
+.deviceCardPrice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  label {
+    white-space: nowrap;
+  }
+
+  .priceInput {
+    width: 4.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid $gray-300;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+
+    &:focus {
+      outline: none;
+      border-color: $blue-600;
+    }
+  }
+}
+
+// Buttons and actions
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.addDeviceBtn {
+  padding: 0.75rem 2rem;
+  background-color: $blue-700;
+  color: $white;
+  border-radius: 9999px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+
+  &:hover {
+    background-color: $blue-800;
+  }
+
+  @media (min-width: $md) {
+    width: auto;
+  }
+}
+
+.inputCards {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  @media (min-width: $md) {
+    flex-direction: row;
+  }
+}
+
+.inputCard {
+  flex: 1;
+  padding: 1.25rem;
+  background-color: $white;
+  border-radius: 0.75rem;
+  border: 1px solid $gray-200;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.inputCardTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: $gray-900;
+  margin-bottom: 1rem;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.stepperBtn {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $gray-600;
+  color: $white;
+  border: none;
+  font-size: 1.25rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: $gray-700;
+  }
+
+  &.stepperBtnLeft {
+    border-radius: 0.375rem 0 0 0.375rem;
+  }
+
+  &.stepperBtnRight {
+    border-radius: 0 0.375rem 0.375rem 0;
+  }
+}
+
+.stepperValue {
+  width: 5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid $gray-300;
+  color: $gray-900;
+  background-color: $white;
+}
+
+.planBtn {
+  padding: 0.75rem 2.5rem;
+  background-color: $blue-700;
+  color: $white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+
+  &:hover {
+    background-color: $blue-800;
+  }
+
+  &:disabled {
+    background-color: $gray-300;
+    cursor: not-allowed;
+
+    &:hover {
+      background-color: $gray-300;
+    }
+  }
+
+  @media (min-width: $md) {
+    width: auto;
+  }
+}
+
+// Recommendations
+.recommendations {
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.recommendationsTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $gray-900;
+  margin-bottom: 1.25rem;
+}
+
+.recommendationsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: $sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: $lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.recommendationCard {
+  padding: 1.25rem;
+  background-color: $white;
+  border-radius: 0.75rem;
+  border: 1px solid $gray-200;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+}
+
+.recommendationLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $gray-500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.recommendationValue {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $gray-900;
+  margin-top: 0.25rem;
+}
+
+.recommendationNote {
+  font-size: 0.75rem;
+  color: $gray-400;
+  margin-top: 0.5rem;
+}
+
+.recommendationCalc {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: $gray-500;
+  margin-left: 0.25rem;
+}
+
+// Recommended Products - separate section after results
+.recommendedProducts {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $gray-200;
+}
+
+.recommendedProductsTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: $gray-900;
+  margin-bottom: 1rem;
+}
+
+.recommendedProductsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.recommendedProductItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem 1rem;
+  background-color: $gray-50;
+  border-radius: 0.5rem;
+  border: 1px solid $gray-200;
+}
+
+.recommendedProductRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.recommendedProductLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $gray-600;
+  min-width: 6.5rem;
+}
+
+.recommendedProductName {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: $blue-700;
+}
+
+.recommendedProductWh {
+  font-size: 0.8125rem;
+  color: $gray-600;
+  padding-left: 7.5rem;
+
+  @media (max-width: 479px) {
+    padding-left: 0;
+  }
+}
+
+// Modal
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  background-color: rgb(0 0 0 / 69%);
+  cursor: pointer;
+}
+
+.modal {
+  background-color: $white;
+  border-radius: 0.75rem;
+  width: 100%;
+  max-width: 32rem;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  cursor: default;
+}
+
+.modalHeader {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid $gray-200;
+
+  @media (min-width: $sm) {
+    padding: 1.5rem 2rem;
+  }
+}
+
+.modalTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: $gray-900;
+
+  @media (min-width: $sm) {
+    font-size: 1.5rem;
+  }
+}
+
+.modalBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.5rem;
+
+  @media (min-width: $sm) {
+    padding: 1.5rem 2rem;
+  }
+}
+
+.deviceList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: $gray-50;
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid $gray-100;
+    }
+  }
+}
+
+.deviceCheckbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 1rem;
+  cursor: pointer;
+  accent-color: $blue-700;
+}
+
+.deviceLabel {
+  flex: 1;
+  cursor: pointer;
+  color: $gray-700;
+  font-size: 1rem;
+}
+
+.modalFooter {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid $gray-200;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+
+  @media (min-width: $sm) {
+    padding: 1rem 2rem;
+  }
+}
+
+.modalCancelBtn {
+  padding: 0.625rem 1.5rem;
+  background-color: $gray-100;
+  color: $gray-700;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: $gray-200;
+  }
+}
+
+.modalAddBtn {
+  padding: 0.625rem 1.5rem;
+  background-color: $blue-700;
+  color: $white;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: $blue-800;
+  }
+
+  &:disabled {
+    background-color: $gray-300;
+    cursor: not-allowed;
+  }
+}
